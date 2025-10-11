@@ -73,13 +73,13 @@ export default function Home() {
                     />
                 </div>
                 <div>
-                  <Select value={location} onValueChange={setLocation}>
+                  <Select value={location} onValueChange={(value) => setLocation(value === 'all' ? '' : value)}>
                     <SelectTrigger className="h-12 text-base">
                       <MapPin className="h-5 w-5 text-muted-foreground mr-2"/>
                       <SelectValue placeholder="All Locations" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">All Locations</SelectItem>
+                      <SelectItem value="all">All Locations</SelectItem>
                       {locations.map((loc) => (
                         <SelectItem key={loc} value={loc}>{loc}</SelectItem>
                       ))}
@@ -87,13 +87,13 @@ export default function Home() {
                   </Select>
                 </div>
                 <div>
-                  <Select value={program} onValueChange={setProgram}>
+                  <Select value={program} onValueChange={(value) => setProgram(value === 'all' ? '' : value)}>
                     <SelectTrigger className="h-12 text-base">
                       <GraduationCap className="h-5 w-5 text-muted-foreground mr-2"/>
                       <SelectValue placeholder="All Programs" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">All Programs</SelectItem>
+                      <SelectItem value="all">All Programs</SelectItem>
                       {programCategories.map((prog) => (
                         <SelectItem key={prog} value={prog}>{prog}</SelectItem>
                       ))}
