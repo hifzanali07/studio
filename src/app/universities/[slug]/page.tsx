@@ -1,12 +1,13 @@
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
+import Link from 'next/link';
 import { universities } from '@/lib/data';
 import placeholderData from '@/lib/placeholder-images.json';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import FavoriteButton from '@/components/FavoriteButton';
-import { ExternalLink, CheckCircle, Users, DollarSign, Calendar, Target, School, Home, Award, Globe, BookUser } from 'lucide-react';
+import { ExternalLink, Users, Calendar, Target, School, Home, Award, Globe, BookUser, ArrowLeft } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
 export async function generateStaticParams() {
@@ -32,6 +33,15 @@ export default function UniversityPage({ params }: UniversityPageProps) {
 
   return (
     <div className="container mx-auto px-4 py-8">
+      <div className="mb-6">
+        <Button asChild variant="ghost" className="pl-2">
+          <Link href="/">
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Back to UniCompass
+          </Link>
+        </Button>
+      </div>
+
       <div className="relative h-64 md:h-96 w-full rounded-lg overflow-hidden shadow-lg mb-8">
         {universityImage && (
           <Image
