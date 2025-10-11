@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "uni-img-1",
+      "description": "A grand library at a prestigious university.",
+      "imageUrl": "https://picsum.photos/seed/1/800/600",
+      "imageHint": "university library"
+    },
+    {
+      "id": "uni-img-2",
+      "description": "Modern architecture of a tech-focused university campus.",
+      "imageUrl": "https://picsum.photos/seed/2/800/600",
+      "imageHint": "modern campus"
+    },
+    {
+      "id": "uni-img-3",
+      "description": "Students collaborating in a sunny courtyard.",
+      "imageUrl": "https://picsum.photos/seed/3/800/600",
+      "imageHint": "students collaborating"
+    },
+    {
+      "id": "uni-img-4",
+      "description": "An aerial view of a sprawling university campus in autumn.",
+      "imageUrl": "https://picsum.photos/seed/4/800/600",
+      "imageHint": "campus aerial"
+    },
+    {
+      "id": "uni-img-5",
+      "description": "A state-of-the-art science laboratory.",
+      "imageUrl": "https://picsum.photos/seed/5/800/600",
+      "imageHint": "science lab"
+    },
+    {
+      "id": "uni-img-6",
+      "description": "Gothic architecture of an old, historic university.",
+      "imageUrl": "https://picsum.photos/seed/6/800/600",
+      "imageHint": "historic university"
+    },
+    {
+      "id": "uni-img-7",
+      "description": "A lively student union building.",
+      "imageUrl": "https://picsum.photos/seed/7/800/600",
+      "imageHint": "student union"
+    },
+    {
+      "id": "uni-img-8",
+      "description": "A university sports stadium filled with fans.",
+      "imageUrl": "https://picsum.photos/seed/8/800/600",
+      "imageHint": "sports stadium"
+    }
+  ]
 }
