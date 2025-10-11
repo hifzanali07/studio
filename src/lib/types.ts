@@ -21,5 +21,7 @@ export interface University {
     clubs: number;
     sports: string[];
   };
+  websiteUrl: string;
   applicationLink: string;
+  eligibilityUrl: string;
 }

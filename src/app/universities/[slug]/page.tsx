@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import FavoriteButton from '@/components/FavoriteButton';
-import { ExternalLink, CheckCircle, Users, DollarSign, Calendar, Target, School, Home, Award } from 'lucide-react';
+import { ExternalLink, CheckCircle, Users, DollarSign, Calendar, Target, School, Home, Award, Globe, BookUser } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
 export async function generateStaticParams() {
@@ -28,7 +28,7 @@ export default function UniversityPage({ params }: UniversityPageProps) {
 
   const universityImage = placeholderData.placeholderImages.find(img => img.id === university.imageId);
 
-  const formatCurrency = (amount: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(amount);
+  const formatCurrency = (amount: number) => new Intl.NumberFormat('en-PK', { style: 'currency', currency: 'PKR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(amount);
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -74,6 +74,32 @@ export default function UniversityPage({ params }: UniversityPageProps) {
               ))}
             </CardContent>
           </Card>
+
+           <Card>
+              <CardHeader>
+                <CardTitle>Important Links</CardTitle>
+              </CardHeader>
+              <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <Button asChild variant="outline">
+                  <a href={university.websiteUrl} target="_blank" rel="noopener noreferrer">
+                    <Globe className="mr-2 h-4 w-4" />
+                    Main Website
+                  </a>
+                </Button>
+                <Button asChild variant="outline">
+                  <a href={university.applicationLink} target="_blank" rel="noopener noreferrer">
+                    <School className="mr-2 h-4 w-4" />
+                    Admission Portal
+                  </a>
+                </Button>
+                <Button asChild variant="outline">
+                  <a href={university.eligibilityUrl} target="_blank" rel="noopener noreferrer">
+                    <BookUser className="mr-2 h-4 w-4" />
+                    Eligibility Criteria
+                  </a>
+                </Button>
+              </CardContent>
+            </Card>
         </div>
 
         <div className="space-y-6">
@@ -86,13 +112,13 @@ export default function UniversityPage({ params }: UniversityPageProps) {
                 <Separator/>
                 <div className="flex items-center"><Target className="h-5 w-5 mr-3 text-primary"/><span>Acceptance Rate: <strong className="font-semibold">{university.admissions.acceptanceRate}%</strong></span></div>
                 <Separator/>
-                <div className="flex items-center"><Calendar className="h-5 w-5 mr-3 text-primary"/><span>Application Deadline: <strong className="font-semibold">{university.admissions.deadline}</strong></span></div>
+                <div className="flex items-center"><Calendar className="h-5 w-5 mr-3 text-primary"/><span>Admissions Open: <strong className="font-semibold">{university.admissions.deadline}</strong></span></div>
             </CardContent>
           </Card>
 
            <Card>
             <CardHeader>
-              <CardTitle>Annual Tuition</CardTitle>
+              <CardTitle>Annual Tuition (PKR)</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="flex justify-between items-center"><span className="text-muted-foreground">In-State:</span> <strong className="font-semibold text-lg">{formatCurrency(university.tuition.inState)}</strong></div>
