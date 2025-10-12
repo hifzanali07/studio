@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "University": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "University",
+      "type": "object",
+      "description": "Represents a university with its key information.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the university entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The official name of the university."
+        },
+        "location": {
+          "type": "string",
+          "description": "The city and/or region where the university is located."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief overview or description of the university."
+        },
+        "admissionsInfo": {
+          "type": "string",
+          "description": "Details about the university's admissions process and requirements. Can be a link to page with more info."
+        },
+        "coursesInfo": {
+          "type": "string",
+          "description": "Information about the courses offered at the university. Can be a link to a page with more info."
+        },
+        "studentLifeInfo": {
+          "type": "string",
+          "description": "Details about student life, activities, and campus culture. Can be a link to a page with more info."
+        },
+        "applicationLink": {
+          "type": "string",
+          "description": "Direct link to the university's application website.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "location"
+      ]
+    },
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the UniCompass application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user entity."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address.",
+          "format": "email"
+        },
+        "favoriteUniversityIds": {
+          "type": "array",
+          "description": "References to Universities favorited by a user. (Relationship: User 1:N University)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "email"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "universities/{universityId}",
+        "definition": {
+          "entityName": "University",
+          "schema": {
+            "$ref": "#/backend/entities/University"
+          },
+          "description": "Stores university information. University IDs are auto-generated.",
+          "params": [
+            {
+              "name": "universityId",
+              "description": "The unique identifier for a university."
+            }
+          ]
+        }
+      },
+      {
+        "path": "users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles and their related data, including favorite university IDs.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for a user."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to support the UniCompass application's core features, focusing on university information, user favorites, and application links. The structure emphasizes authorization independence and scalable security rules. \n\nUniversities are stored in a top-level `universities` collection. This allows for easy searching and listing of all universities. User-specific data, like favorite universities, is stored under the `/users/{userId}` path, providing path-based ownership. This design enables secure `list` operations (QAPs) and eliminates the need for complex filtering in security rules.\n\nAuthorization Independence is achieved by storing user-specific data, such as favorite university IDs, directly within the user's document. This avoids the need to retrieve parent document data for authorization checks, simplifying rules and ensuring atomic operations.\n\nThis design facilitates the implementation of security rules that are simple, robust, and easily debuggable."
+  }
+}
