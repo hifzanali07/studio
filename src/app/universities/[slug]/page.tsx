@@ -1,3 +1,5 @@
+"use client";
+
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -11,6 +13,9 @@ import { Separator } from '@/components/ui/separator';
 import ImageUploader from '@/components/ImageUploader';
 import { University } from '@/lib/types';
 
+// This function needs to be outside the component to be used by generateStaticParams
+const findUniversityBySlug = (slug: string) => universities.find((uni) => uni.slug === slug);
+
 export async function generateStaticParams() {
   return universities.map((uni) => ({
     slug: uni.slug,
@@ -21,23 +26,10 @@ type UniversityPageProps = {
   params: { slug: string };
 };
 
-// This is a temporary solution to find and update university data in the static list.
-// In a real application, this would be a database call.
-let universityData: University[] = [...universities];
-
-const findUniversity = (slug: string) => universityData.find((uni) => uni.slug === slug);
-
-const updateUniversityImageUrl = (slug: string, newImageUrl: string) => {
-  const uniIndex = universityData.findIndex((uni) => uni.slug === slug);
-  if (uniIndex !== -1) {
-    universityData[uniIndex].imageUrl = newImageUrl;
-    console.log(`Updated image URL for ${universityData[uniIndex].name}`);
-  }
-};
-
-
 export default function UniversityPage({ params }: UniversityPageProps) {
-  const university = findUniversity(params.slug);
+  // Since this is now a client component, we find the university on the client side.
+  // The data is static, so this is performant.
+  const university = findUniversityBySlug(params.slug);
 
   if (!university) {
     notFound();
@@ -46,10 +38,8 @@ export default function UniversityPage({ params }: UniversityPageProps) {
   const formatCurrency = (amount: number) => new Intl.NumberFormat('en-PK', { style: 'currency', currency: 'PKR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(amount);
 
   const handleImageUpload = (url: string) => {
-    // In a real app, you would likely re-fetch data or use a state management library.
-    // For this static example, we'll just update the local variable.
-    updateUniversityImageUrl(params.slug, url);
-    // We would need a way to trigger a re-render. For now, a page reload would show the change.
+    // A page reload is a simple way to show the change.
+    // In a more complex app, you might revalidate data or use a state manager.
     window.location.reload();
   };
 
