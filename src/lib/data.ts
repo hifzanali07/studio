@@ -93,7 +93,7 @@ export const universities: University[] = [
     location: 'Karachi',
     description: 'A private research university with campuses and programmes in multiple countries.',
     longDescription: 'Aga Khan University is a private research university with its main campus in Karachi, Pakistan. It has additional campuses and programmes in Kenya, Tanzania, Uganda, the United Kingdom and Afghanistan.',
-    imageUrl: 'https://i.postimg.cc/SK5L9CWt/Lahore-University-of-Management-Sciences-LUMS-jpeg.jpg', // Placeholder, user did not provide AKU image. I've used LUMS as a temp.
+    imageUrl: 'https://i.postimg.cc/wMKD3zhB/Aga-Khan-University.webp',
     programs: ['Medicine', 'Nursing', 'Education'],
     ranking: 5,
     admissions: { acceptanceRate: 8, deadline: 'March - May' },
