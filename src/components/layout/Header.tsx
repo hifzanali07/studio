@@ -21,7 +21,7 @@ export function Header() {
       <div className="container mx-auto flex h-16 items-center px-4">
         <Link href="/" className="mr-6 flex items-center space-x-2">
           <GraduationCap className="h-7 w-7 text-primary" />
-          <span className="font-headline text-2xl font-bold text-primary">UniCompass</span>
+          <span className="font-headline text-2xl font-bold text-primary">UniGate</span>
         </Link>
         <nav className="flex flex-1 items-center space-x-6 text-sm font-medium">
           {navLinks.map((link) => (

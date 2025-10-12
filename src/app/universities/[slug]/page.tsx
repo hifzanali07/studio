@@ -34,7 +34,7 @@ export default async function UniversityPage({ params }: UniversityPageProps) {
         <Button asChild variant="ghost" className="pl-2">
           <Link href="/">
             <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to UniCompass
+            Back to UniGate
           </Link>
         </Button>
       </div>

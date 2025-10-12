@@ -7,7 +7,7 @@ import { FavoritesProvider } from '@/contexts/FavoritesContext';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
 
 export const metadata: Metadata = {
-  title: 'UniCompass - Your Guide to Higher Education',
+  title: 'UniGate - Your Guide to Higher Education',
   description: 'A comprehensive university information portal for students to explore and compare academic institutions.',
   icons: {
     icon: '/favicon.ico',

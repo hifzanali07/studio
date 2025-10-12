@@ -18,7 +18,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     setIsMounted(true);
     try {
-      const item = window.localStorage.getItem('unicompass-favorites');
+      const item = window.localStorage.getItem('unigate-favorites');
       if (item) {
         setFavoriteIds(JSON.parse(item));
       }
@@ -30,7 +30,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (isMounted) {
       try {
-        window.localStorage.setItem('unicompass-favorites', JSON.stringify(favoriteIds));
+        window.localStorage.setItem('unigate-favorites', JSON.stringify(favoriteIds));
       } catch (error) {
         console.error("Failed to save favorites to localStorage", error);
       }
