@@ -1,4 +1,5 @@
 
+
 import type { University } from './types';
 
 export const universities: University[] = [
@@ -426,6 +427,23 @@ export const universities: University[] = [
     websiteUrl: 'http://www.nu.edu.pk/',
     applicationLink: 'http://isb.nu.edu.pk/Admissions/HowToApply',
     eligibilityUrl: 'http://www.nu.edu.pk/Admissions/EligibilityCriteria',
+  },
+  {
+    id: '26',
+    slug: 'air-university-islamabad',
+    name: 'Air University, Islamabad',
+    location: 'Islamabad',
+    description: 'A federally chartered public sector university with a focus on engineering, computing, and management.',
+    longDescription: 'Air University is a public university located in Islamabad, Pakistan. It has a strong focus on engineering, computing, management sciences, and social sciences, offering a diverse portfolio of programs.',
+    imageUrl: 'https://i.postimg.cc/L6LHFpC4/Air-University.jpg',
+    programs: ['Engineering', 'Computing & IT', 'Management Sciences', 'Social Sciences', 'Applied Sciences'],
+    ranking: 20,
+    admissions: { acceptanceRate: 35, deadline: 'Varies' },
+    tuition: { inState: 180000, outOfState: 360000 },
+    studentLife: { housing: true, clubs: 40, sports: ['Cricket', 'Basketball', 'E-Sports'] },
+    websiteUrl: 'https://www.au.edu.pk/',
+    applicationLink: 'https://portals.au.edu.pk/admissions/',
+    eligibilityUrl: 'https://www.au.edu.pk/page/eligibility-criteria',
   },
 ];
 
