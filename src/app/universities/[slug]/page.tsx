@@ -2,13 +2,14 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { universities } from '@/lib/data';
-import placeholderData from '@/lib/placeholder-images.json';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import FavoriteButton from '@/components/FavoriteButton';
 import { ExternalLink, Users, Calendar, Target, School, Home, Award, Globe, BookUser, ArrowLeft } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import ImageUploader from '@/components/ImageUploader';
+import { University } from '@/lib/types';
 
 export async function generateStaticParams() {
   return universities.map((uni) => ({
@@ -20,16 +21,37 @@ type UniversityPageProps = {
   params: { slug: string };
 };
 
+// This is a temporary solution to find and update university data in the static list.
+// In a real application, this would be a database call.
+let universityData: University[] = [...universities];
+
+const findUniversity = (slug: string) => universityData.find((uni) => uni.slug === slug);
+
+const updateUniversityImageUrl = (slug: string, newImageUrl: string) => {
+  const uniIndex = universityData.findIndex((uni) => uni.slug === slug);
+  if (uniIndex !== -1) {
+    universityData[uniIndex].imageUrl = newImageUrl;
+    console.log(`Updated image URL for ${universityData[uniIndex].name}`);
+  }
+};
+
+
 export default function UniversityPage({ params }: UniversityPageProps) {
-  const university = universities.find((uni) => uni.slug === params.slug);
+  const university = findUniversity(params.slug);
 
   if (!university) {
     notFound();
   }
 
-  const universityImage = placeholderData.placeholderImages.find(img => img.id === university.imageId);
-
   const formatCurrency = (amount: number) => new Intl.NumberFormat('en-PK', { style: 'currency', currency: 'PKR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(amount);
+
+  const handleImageUpload = (url: string) => {
+    // In a real app, you would likely re-fetch data or use a state management library.
+    // For this static example, we'll just update the local variable.
+    updateUniversityImageUrl(params.slug, url);
+    // We would need a way to trigger a re-render. For now, a page reload would show the change.
+    window.location.reload();
+  };
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -43,11 +65,10 @@ export default function UniversityPage({ params }: UniversityPageProps) {
       </div>
 
       <div className="relative h-64 md:h-96 w-full rounded-lg overflow-hidden shadow-lg mb-8">
-        {universityImage && (
+        {university.imageUrl && (
           <Image
-            src={universityImage.imageUrl}
+            src={university.imageUrl}
             alt={`Campus of ${university.name}`}
-            data-ai-hint={universityImage.imageHint}
             fill
             className="object-cover"
             priority
@@ -58,8 +79,11 @@ export default function UniversityPage({ params }: UniversityPageProps) {
           <h1 className="font-headline text-3xl md:text-5xl font-bold text-white tracking-tight">{university.name}</h1>
           <p className="text-lg text-white/90 mt-2">{university.location}</p>
         </div>
-        <div className="absolute top-4 right-4">
+        <div className="absolute top-4 right-4 z-10">
           <FavoriteButton universityId={university.id} className="bg-white/70 hover:bg-white backdrop-blur-sm" />
+        </div>
+        <div className="absolute top-16 right-4 z-10">
+            <ImageUploader universityId={university.id} onImageUpload={handleImageUpload} />
         </div>
       </div>
 

@@ -5,7 +5,7 @@ export interface University {
   location: string;
   description: string;
   longDescription: string;
-  imageId: string;
+  imageUrl: string;
   programs: string[];
   ranking: number;
   admissions: {

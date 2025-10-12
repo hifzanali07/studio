@@ -5,24 +5,21 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Badge } from '@/components/ui/badge';
 import { MapPin, Star } from 'lucide-react';
 import FavoriteButton from './FavoriteButton';
-import placeholderData from '@/lib/placeholder-images.json';
 
 interface UniversityCardProps {
   university: University;
 }
 
 export default function UniversityCard({ university }: UniversityCardProps) {
-  const universityImage = placeholderData.placeholderImages.find(img => img.id === university.imageId);
   
   return (
     <Link href={`/universities/${university.slug}`} className="group block">
       <Card className="h-full overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col">
         <div className="relative h-48 w-full">
-          {universityImage && (
+          {university.imageUrl && (
             <Image
-              src={universityImage.imageUrl}
+              src={university.imageUrl}
               alt={`Campus of ${university.name}`}
-              data-ai-hint={universityImage.imageHint}
               fill
               className="object-cover transition-transform duration-300 group-hover:scale-105"
             />
