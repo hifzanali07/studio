@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import FavoriteButton from '@/components/FavoriteButton';
-import { ExternalLink, Users, Calendar, Target, School, Home, Award, Globe, BookUser, ArrowLeft } from 'lucide-react';
+import { ExternalLink, Users, Calendar, Target, School, Home, Award, Globe, BookUser, ArrowLeft, BarChart3, TrendingUp, BookOpen, Star } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
 export async function generateStaticParams() {
@@ -112,7 +112,13 @@ export default async function UniversityPage({ params }: UniversityPageProps) {
               <CardTitle>Quick Facts</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 text-sm">
-                <div className="flex items-center"><Award className="h-5 w-5 mr-3 text-primary"/><span>National Ranking: <strong className="font-semibold">#{university.ranking}</strong></span></div>
+                <div className="flex items-center"><Star className="h-5 w-5 mr-3 text-primary"/><span>National Rank: <strong className="font-semibold">{university.rankings.national}</strong></span></div>
+                <Separator/>
+                <div className="flex items-center"><BarChart3 className="h-5 w-5 mr-3 text-primary"/><span>QS World Rank: <strong className="font-semibold">{university.rankings.qs}</strong></span></div>
+                <Separator/>
+                <div className="flex items-center"><TrendingUp className="h-5 w-5 mr-3 text-primary"/><span>THE World Rank: <strong className="font-semibold">{university.rankings.the}</strong></span></div>
+                <Separator/>
+                 <div className="flex items-center"><BookOpen className="h-5 w-5 mr-3 text-primary"/><span>ARWU Rank: <strong className="font-semibold">{university.rankings.arwu}</strong></span></div>
                 <Separator/>
                 <div className="flex items-center"><Target className="h-5 w-5 mr-3 text-primary"/><span>Acceptance Rate: <strong className="font-semibold">{university.admissions.acceptanceRate}%</strong></span></div>
                 <Separator/>

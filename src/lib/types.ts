@@ -8,6 +8,12 @@ export interface University {
   imageUrl: string;
   programs: string[];
   ranking: number;
+  rankings: {
+    national: string;
+    qs: string;
+    the: string;
+    arwu: string;
+  };
   admissions: {
     acceptanceRate: number;
     deadline: string;
