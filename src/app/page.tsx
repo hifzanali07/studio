@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { universities, locations, programCategories } from '@/lib/data';
 import UniversityCard from '@/components/UniversityCard';
@@ -10,8 +10,6 @@ import { Button } from '@/components/ui/button';
 import { GraduationCap, MapPin, Search, X } from 'lucide-react';
 import { useDebounce } from 'use-debounce';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useAuth } from '@/firebase';
-import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 
 export default function Home() {
   const searchParams = useSearchParams();
@@ -20,13 +18,6 @@ export default function Home() {
   const [program, setProgram] = useState('');
 
   const [debouncedSearchTerm] = useDebounce(searchTerm, 300);
-
-  const auth = useAuth();
-  useEffect(() => {
-    if (auth) {
-      initiateAnonymousSignIn(auth);
-    }
-  }, [auth]);
 
   const filteredUniversities = useMemo(() => {
     return universities.filter((uni) => {

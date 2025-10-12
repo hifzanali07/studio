@@ -1,5 +1,3 @@
-"use client";
-
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -10,11 +8,6 @@ import { Button } from '@/components/ui/button';
 import FavoriteButton from '@/components/FavoriteButton';
 import { ExternalLink, Users, Calendar, Target, School, Home, Award, Globe, BookUser, ArrowLeft } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
-import ImageUploader from '@/components/ImageUploader';
-import { University } from '@/lib/types';
-
-// This function needs to be outside the component to be used by generateStaticParams
-const findUniversityBySlug = (slug: string) => universities.find((uni) => uni.slug === slug);
 
 export async function generateStaticParams() {
   return universities.map((uni) => ({
@@ -26,22 +19,14 @@ type UniversityPageProps = {
   params: { slug: string };
 };
 
-export default function UniversityPage({ params }: UniversityPageProps) {
-  // Since this is now a client component, we find the university on the client side.
-  // The data is static, so this is performant.
-  const university = findUniversityBySlug(params.slug);
+export default async function UniversityPage({ params }: UniversityPageProps) {
+  const university = universities.find((uni) => uni.slug === params.slug);
 
   if (!university) {
     notFound();
   }
 
   const formatCurrency = (amount: number) => new Intl.NumberFormat('en-PK', { style: 'currency', currency: 'PKR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(amount);
-
-  const handleImageUpload = (url: string) => {
-    // A page reload is a simple way to show the change.
-    // In a more complex app, you might revalidate data or use a state manager.
-    window.location.reload();
-  };
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -55,15 +40,13 @@ export default function UniversityPage({ params }: UniversityPageProps) {
       </div>
 
       <div className="relative h-64 md:h-96 w-full rounded-lg overflow-hidden shadow-lg mb-8">
-        {university.imageUrl && (
-          <Image
-            src={university.imageUrl}
-            alt={`Campus of ${university.name}`}
-            fill
-            className="object-cover"
-            priority
-          />
-        )}
+        <Image
+          src={university.imageUrl}
+          alt={`Campus of ${university.name}`}
+          fill
+          className="object-cover"
+          priority
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
         <div className="absolute bottom-0 left-0 p-6 md:p-8">
           <h1 className="font-headline text-3xl md:text-5xl font-bold text-white tracking-tight">{university.name}</h1>
@@ -71,9 +54,6 @@ export default function UniversityPage({ params }: UniversityPageProps) {
         </div>
         <div className="absolute top-4 right-4 z-10">
           <FavoriteButton universityId={university.id} className="bg-white/70 hover:bg-white backdrop-blur-sm" />
-        </div>
-        <div className="absolute top-16 right-4 z-10">
-            <ImageUploader universityId={university.id} onImageUpload={handleImageUpload} />
         </div>
       </div>
 
