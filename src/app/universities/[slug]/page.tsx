@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import FavoriteButton from '@/components/FavoriteButton';
 import { ExternalLink, Users, Calendar, Target, School, Home, Award, Globe, BookUser, ArrowLeft, BarChart3, TrendingUp, BookOpen, Star } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import { University } from '@/lib/types';
 
 export async function generateStaticParams() {
   return universities.map((uni) => ({
@@ -19,14 +20,33 @@ type UniversityPageProps = {
   params: { slug: string };
 };
 
+const FeeDisplay = ({ university }: { university: University }) => {
+  const formatCurrency = (amount: number) => new Intl.NumberFormat('en-PK', { style: 'currency', currency: 'PKR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(amount);
+
+  let feeText;
+  if (university.tuition.semesterFrom === university.tuition.semesterTo) {
+    feeText = formatCurrency(university.tuition.semesterFrom);
+  } else {
+    feeText = `${formatCurrency(university.tuition.semesterFrom)} - ${formatCurrency(university.tuition.semesterTo)}`;
+  }
+
+  const period = university.tuition.isAnnual ? 'per year' : 'per semester';
+
+  return (
+    <div className="text-lg">
+      <strong className="font-semibold">{feeText}</strong>
+      <span className="text-muted-foreground text-sm"> ({period})</span>
+    </div>
+  );
+};
+
+
 export default async function UniversityPage({ params }: UniversityPageProps) {
   const university = universities.find((uni) => uni.slug === params.slug);
 
   if (!university) {
     notFound();
   }
-
-  const formatCurrency = (amount: number) => new Intl.NumberFormat('en-PK', { style: 'currency', currency: 'PKR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(amount);
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -120,7 +140,7 @@ export default async function UniversityPage({ params }: UniversityPageProps) {
                 <Separator/>
                  <div className="flex items-center"><BookOpen className="h-5 w-5 mr-3 text-primary"/><span>ARWU Rank: <strong className="font-semibold">{university.rankings.arwu}</strong></span></div>
                 <Separator/>
-                <div className="flex items-center"><Target className="h-5 w-5 mr-3 text-primary"/><span>Acceptance Rate: <strong className="font-semibold">{university.admissions.acceptanceRate}%</strong></span></div>
+                <div className="flex items-center"><Target className="h-5 w-5 mr-3 text-primary"/><span>Acceptance Rate: <strong className="font-semibold">~{university.admissions.acceptanceRate}%</strong></span></div>
                 <Separator/>
                 <div className="flex items-center"><Calendar className="h-5 w-5 mr-3 text-primary"/><span>Admissions Open: <strong className="font-semibold">{university.admissions.deadline}</strong></span></div>
             </CardContent>
@@ -128,11 +148,14 @@ export default async function UniversityPage({ params }: UniversityPageProps) {
 
            <Card>
             <CardHeader>
-              <CardTitle>Annual Tuition (PKR)</CardTitle>
+              <CardTitle>Fee Structure (PKR)</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <div className="flex justify-between items-center"><span className="text-muted-foreground">In-State:</span> <strong className="font-semibold text-lg">{formatCurrency(university.tuition.inState)}</strong></div>
-              <div className="flex justify-between items-center"><span className="text-muted-foreground">Out-of-State:</span> <strong className="font-semibold text-lg">{formatCurrency(university.tuition.outOfState)}</strong></div>
+              <FeeDisplay university={university} />
+               <p className="text-xs text-muted-foreground pt-2">
+                For the most accurate and up-to-date fee structure, please visit the university's official website.
+              </p>
+              {university.tuition.note && <p className="text-xs text-amber-700 font-medium pt-1">* {university.tuition.note}</p>}
             </CardContent>
           </Card>
 

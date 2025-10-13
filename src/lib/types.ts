@@ -19,8 +19,10 @@ export interface University {
     deadline: string;
   };
   tuition: {
-    inState: number;
-    outOfState: number;
+    semesterFrom: number;
+    semesterTo: number;
+    isAnnual?: boolean;
+    note?: string;
   };
   studentLife: {
     housing: boolean;
