@@ -477,3 +477,4 @@ export const locations = [...new Set(universities.map(uni => uni.location))].sor
 export const programCategories = [...new Set(universities.flatMap(uni => uni.programs))].sort();
 
     
+  
