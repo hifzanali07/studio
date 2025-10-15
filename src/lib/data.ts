@@ -9,7 +9,7 @@ export const universities: University[] = [
     location: 'Quetta',
     description: 'NBC is a constituent college of NUST located in Quetta, established to extend high-quality technical education in engineering, applied sciences, and technology to the Balochistan province.',
     longDescription: 'NBC is a constituent college of NUST located in Quetta, established to extend high-quality technical education in engineering, applied sciences, and technology to the Balochistan province.',
-    imageUrl: 'https://firebasestorage.googleapis.com/v0/b/unicompass-80462.firebasestorage.app/o/Nust%20balochistan%20Campus.jpg?alt=media&token=5ddfe002-019f-4c37-b4c0-81120745d88d',
+    imageUrl: 'https://firebasestorage.googleapis.com/v0/b/unicompass-80462.firebasestorage.app/o/Nust%20balochistan%20Campus.jpg?alt=media&token=9f9e112c-2a80-4596-af94-132282246de9',
     programs: ['Civil Engineering', 'Computer Science', 'Artificial Intelligence', 'Mining Engineering', 'English'],
     ranking: 1,
     rankings: { national: '(Part of NUST)', qs: '#353', the: '1201–1500', arwu: 'Unranked' },
