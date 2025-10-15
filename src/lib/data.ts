@@ -459,7 +459,7 @@ export const universities: University[] = [
     location: 'Islamabad',
     description: 'Air University is a public-sector university operating under the Pakistan Air Force, primarily focusing on engineering, IT, management, and aerospace studies. It is a key institution for high-tech education and research.',
     longDescription: 'Air University is a public-sector university operating under the Pakistan Air Force, primarily focusing on engineering, IT, management, and aerospace studies. It is a key institution for high-tech education and research.',
-    imageUrl: 'https://firebasestorage.googleapis.com/v0/b/unicompass-80462.appspot.com/o/Air%20University.jpg?alt=media&token=14ed850d-4bee-48ff-be5c-9f98c8fe2183',
+    imageUrl: 'https://firebasestorage.googleapis.com/v0/b/unicompass-80462.firebasestorage.app/o/Air%20University.jpg?alt=media&token=8b751ec0-f20d-4838-b954-4bb093bfcef8',
     programs: ['Engineering', 'Computing & IT', 'Management Sciences', 'Basic, Applied & Social Sciences'],
     ranking: 8,
     rankings: { national: 'Top Tier in Engineering', qs: 'Unranked', the: '801-1000 (Impact)', arwu: 'Unranked' },
