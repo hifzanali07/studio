@@ -279,7 +279,7 @@ export const universities: University[] = [
     location: 'Lahore',
     description: 'LUMS is a premier private liberal arts and business university, highly competitive and consistently ranked as the best private institution in the country, particularly for its management sciences and economics programs.',
     longDescription: 'LUMS is a premier private liberal arts and business university, highly competitive and consistently ranked as the best private institution in the country, particularly for its management sciences and economics programs.',
-    imageUrl: 'https://firebasestorage.googleapis.com/v0/b/unicompass-80462.appspot.com/o/universities%2Flums.jpg?alt=media',
+    imageUrl: 'https://firebasestorage.googleapis.com/v0/b/unicompass-80462.appspot.com/o/universities%2FLUMS.jpg?alt=media',
     programs: ['Business', 'Law', 'Computer Science', 'Electrical Engineering', 'Humanities & Social Sciences', 'Science'],
     ranking: 1,
     rankings: { national: '#1 in Business/Social Sciences', qs: '#535', the: 'Unranked', arwu: 'Unranked' },
