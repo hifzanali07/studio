@@ -99,7 +99,7 @@ export const universities: University[] = [
     location: 'Karachi',
     description: 'AKU is an international, private, not-for-profit university with campuses across the globe, renowned for its excellence in health sciences, medical education, and high-impact research.',
     longDescription: 'AKU is an international, private, not-for-profit university with campuses across the globe, renowned for its excellence in health sciences, medical education, and high-impact research.',
-    imageUrl: 'https://firebasestorage.googleapis.com/v0/b/unicompass-80462.appspot.com/o/Aga-Khan-University.webp?alt=media',
+    imageUrl: 'https://firebasestorage.googleapis.com/v0/b/unicompass-80462.firebasestorage.app/o/Aga-Khan-University.webp?alt=media&token=56a38ef8-c083-4911-b1f5-2a598be4dac2',
     programs: ['Medical', 'Dental', 'Nursing', 'Public Health', 'Health Professions Education', 'Biological & Biomedical Sciences', 'Health Data Sciences', 'Early Child Development'],
     ranking: 3,
     rankings: { national: '#3', qs: 'Unranked', the: 'Unranked', arwu: 'Unranked' },

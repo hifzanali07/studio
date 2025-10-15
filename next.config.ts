@@ -15,6 +15,12 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'firebasestorage.googleapis.com',
         port: '',
+        pathname: '/v0/b/unicompass-80462.firebasestorage.app/**',
+      },
+       {
+        protocol: 'https',
+        hostname: 'firebasestorage.googleapis.com',
+        port: '',
         pathname: '/v0/b/unicompass-80462.appspot.com/**',
       },
     ],
@@ -22,5 +28,7 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+    
 
     
