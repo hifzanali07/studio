@@ -475,6 +475,3 @@ export const universities: University[] = [
 export const locations = [...new Set(universities.map(uni => uni.location))].sort();
 
 export const programCategories = [...new Set(universities.flatMap(uni => uni.programs))].sort();
-
-    
-  
