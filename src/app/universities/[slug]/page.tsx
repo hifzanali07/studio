@@ -49,8 +49,8 @@ const FeeDisplay = ({ university }: { university: University }) => {
 };
 
 
-export default async function UniversityPage({ params }: UniversityPageProps) {
-  const university = universities.find((uni) => uni.slug === params.slug);
+export default async function UniversityPage({ params: { slug } }: UniversityPageProps) {
+  const university = universities.find((uni) => uni.slug === slug);
 
   if (!university) {
     notFound();
