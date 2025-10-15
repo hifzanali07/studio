@@ -99,7 +99,7 @@ export const universities: University[] = [
     location: 'Karachi',
     description: 'AKU is an international, private, not-for-profit university with campuses across the globe, renowned for its excellence in health sciences, medical education, and high-impact research.',
     longDescription: 'AKU is an international, private, not-for-profit university with campuses across the globe, renowned for its excellence in health sciences, medical education, and high-impact research.',
-    imageUrl: 'https://firebasestorage.googleapis.com/v0/b/unicompass-80462.appspot.com/o/universities%2FAga-Khan-University.webp?alt=media',
+    imageUrl: 'https://firebasestorage.googleapis.com/v0/b/unicompass-80462.appspot.com/o/Aga-Khan-University.webp?alt=media',
     programs: ['Medical', 'Dental', 'Nursing', 'Public Health', 'Health Professions Education', 'Biological & Biomedical Sciences', 'Health Data Sciences', 'Early Child Development'],
     ranking: 3,
     rankings: { national: '#3', qs: 'Unranked', the: 'Unranked', arwu: 'Unranked' },
@@ -459,7 +459,7 @@ export const universities: University[] = [
     location: 'Islamabad',
     description: 'Air University is a public-sector university operating under the Pakistan Air Force, primarily focusing on engineering, IT, management, and aerospace studies. It is a key institution for high-tech education and research.',
     longDescription: 'Air University is a public-sector university operating under the Pakistan Air Force, primarily focusing on engineering, IT, management, and aerospace studies. It is a key institution for high-tech education and research.',
-    imageUrl: 'https://firebasestorage.googleapis.com/v0/b/unicompass-80462.appspot.com/o/universities%2FAir%20University.jpg?alt=media',
+    imageUrl: 'https://firebasestorage.googleapis.com/v0/b/unicompass-80462.appspot.com/o/Air%20University.jpg?alt=media',
     programs: ['Engineering', 'Computing & IT', 'Management Sciences', 'Basic, Applied & Social Sciences'],
     ranking: 8,
     rankings: { national: 'Top Tier in Engineering', qs: 'Unranked', the: '801-1000 (Impact)', arwu: 'Unranked' },
@@ -475,3 +475,5 @@ export const universities: University[] = [
 export const locations = [...new Set(universities.map(uni => uni.location))].sort();
 
 export const programCategories = [...new Set(universities.flatMap(uni => uni.programs))].sort();
+
+    
