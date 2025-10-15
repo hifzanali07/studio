@@ -12,7 +12,7 @@ interface UniversityCardProps {
 export default function UniversityCard({ university }: UniversityCardProps) {
   
   return (
-    <Link href={`/universities/${university.slug}`} className="group block">
+    <Link href={`/universities/${university.slug}`} className="group block h-full">
       <Card className="h-full overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col">
         <div className="relative h-48 w-full">
           {university.imageUrl && (
