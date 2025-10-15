@@ -9,6 +9,14 @@ import FavoriteButton from '@/components/FavoriteButton';
 import { ExternalLink, Users, Calendar, Target, School, Home, Award, Globe, BookUser, ArrowLeft, BarChart3, TrendingUp, BookOpen, Star } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { University } from '@/lib/types';
+import { Inter } from 'next/font/google';
+import { cn } from '@/lib/utils';
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+});
+
 
 export async function generateStaticParams() {
   return universities.map((uni) => ({
@@ -49,7 +57,7 @@ export default async function UniversityPage({ params }: UniversityPageProps) {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className={cn("container mx-auto px-4 py-8", inter.variable)}>
       <div className="mb-6">
         <Button asChild variant="ghost" className="pl-2">
           <Link href="/">
